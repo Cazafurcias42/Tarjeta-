@@ -1,0 +1,303 @@
+@font-face {
+    font-family: 'Caskaydia';
+    src: url('fonts/Caskaydia.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+
+body {
+    font-family: 'Caskaydia', monospace;
+    background-color: #222;
+    color: white;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100px;
+}
+
+
+.contenedor {
+    width: 100%;
+    max-width: 500px;
+    text-align: center;
+}
+
+
+.titulo {
+    color: red;
+    margin-bottom: 30px;
+    text-shadow: 0 0 5px darkred;
+    font-size: 28px;
+}
+
+
+.tarjeta {
+    position: relative;
+    background: linear-gradient(to bottom, #333, #111);
+    border-radius: 10px;
+    padding: 25px;
+    border: 2px solid red;
+    box-shadow: 0 5px 15px black;
+    margin-bottom: 20px;
+}
+
+
+.tarjeta:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(255, 0, 0, 0.3);
+}
+
+
+.tarjeta::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: red;
+}
+
+
+.emblema {
+    position: absolute;
+    background: red;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 14px;
+    z-index: 10;
+}
+
+
+.emblema-uno {
+    top: 15px;
+    left: 15px;
+    transform: rotate(-3deg);
+}
+
+
+.emblema-dos {
+    top: 15px;
+    right: 15px;
+    transform: rotate(3deg);
+    background: darkred;
+}
+
+
+.avatar {
+    width: 100px;
+    height: 100px;
+    background: #444;
+    border-radius: 50%;
+    margin: 20px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid red;
+    font-size: 40px;
+    color: red;
+    position: relative;
+}
+
+
+.avatar::after {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    right: -10px;
+    bottom: -10px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 0, 0, 0.5);
+    animation: girar 3s linear infinite;
+}
+
+
+@keyframes girar {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+
+.nombre {
+    font-size: 32px;
+    font-weight: bold;
+    color: white;
+    margin-bottom: 10px;
+    position: relative;
+}
+
+.numero {
+    color: red;
+    font-size: 36px;
+}
+
+
+.nombre::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 150px;
+    height: 2px;
+    background: red;
+}
+
+
+.rol {
+    font-size: 20px;
+    color: #ffcc00;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+
+.habilidades {
+    background: #2a2a2a;
+    border-radius: 5px;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-left: 3px solid red;
+}
+
+
+.habilidad {
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+
+.habilidad i {
+    color: red;
+    margin-right: 10px;
+}
+
+
+.boton-contenedor {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+
+.boton {
+    font-family: 'Caskaydia', monospace;
+    background: red;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+
+.boton:hover {
+    background: darkred;
+    padding-right: 40px;
+}
+
+
+.boton::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s;
+}
+
+
+.boton:hover::after {
+    left: 100%;
+}
+
+
+.chispa {
+    position: absolute;
+    top: -10px;
+    right: 30px;
+    color: yellow;
+    font-size: 20px;
+    opacity: 0;
+}
+
+
+@keyframes brillo {
+
+    0%,
+    100% {
+        opacity: 0;
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.5);
+    }
+}
+
+
+.codigo {
+    font-family: 'Caskaydia', monospace;
+    color: #aaa;
+    font-size: 14px;
+    padding-top: 15px;
+    border-top: 1px solid #444;
+}
+
+
+.rayo {
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    color: #ffcc00;
+    font-size: 20px;
+    opacity: 0.5;
+}
+
+
+.info {
+    color: #aaa;
+    font-style: italic;
+    margin-top: 20px;
+}
+
+
+@media (max-width: 600px) {
+    .tarjeta {
+        width: 90%;
+        margin: 0 auto;
+    }
+
+    .nombre {
+        font-size: 24px;
+    }
+
+    .numero {
+        font-size: 28px;
+    }
+
+    .rol {
+        font-size: 18px;
+    }
+}
